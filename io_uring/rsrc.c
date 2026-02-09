@@ -1284,8 +1284,8 @@ int io_import_fixed(int ddir, struct iov_iter *iter,
 			 * branch doesn't expect non PAGE_SIZE'd chunks.
 			 */
 			iter->bvec = bvec;
-			iter->nr_segs = bvec->bv_len;
-			iter->count -= offset;
+			iter->nr_segs = imu->nr_bvecs;
+			iter->count = len;
 			iter->iov_offset = offset;
 		} else {
 			unsigned long seg_skip;
@@ -1296,7 +1296,7 @@ int io_import_fixed(int ddir, struct iov_iter *iter,
 
 			iter->bvec = bvec + seg_skip;
 			iter->nr_segs -= seg_skip;
-			iter->count -= bvec->bv_len + offset;
+			iter->count = len;
 			iter->iov_offset = offset & ~PAGE_MASK;
 		}
 	}
